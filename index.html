@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 تحديث مطلوب</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d16;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 35px 15px;
+  margin: 0;
+}
+
+.card {
+  max-width: 430px;
+  margin: 20px auto;
+  padding: 28px 20px;
+  background: #111b2b;
+  border: 1px solid #263750;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #0008;
+}
+
+.logo {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  color: #55b8ff;
+  font-size: 26px;
+}
+
+p {
+  color: #c2cfe0;
+  line-height: 1.8;
+}
+
+.info {
+  background: #19263a;
+  border-radius: 14px;
+  padding: 15px;
+  margin-top: 22px;
+  text-align: right;
+}
+
+.info div {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.info span:last-child {
+  color: #55b8ff;
+}
+
+button {
+  width: 100%;
+  background: #168cff;
+  color: white;
+  padding: 17px;
+  font-size: 19px;
+  border: none;
+  border-radius: 12px;
+  margin-top: 22px;
+  font-weight: bold;
+}
+
+.loader {
+  width: 100%;
+  height: 10px;
+  background: #263750;
+  border-radius: 20px;
+  margin: 25px auto;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  width: 0;
+  background: #55b8ff;
+  transition: width 0.2s;
+}
+
+#msg {
+  color: #55b8ff;
+  font-size: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+  <div class="logo">⚙️</div>
+
+  <h1>تحديث النظام</h1>
+
+  <p>
+    يتوفر إصدار جديد من النظام
+    <br>
+    اضغط لبدء التحديث
+  </p>
+
+  <div class="info">
+    <div>
+      <span>إصدار النظام</span>
+      <span>15.2.0</span>
+    </div>
+    <div>
+      <span>حجم التحديث</span>
+      <span>128 MB</span>
+    </div>
+    <div>
+      <span>نوع التحديث</span>
+      <span>النظام</span>
+    </div>
+    <div>
+      <span>حالة التحديث</span>
+      <span>جاهز</span>
+    </div>
+  </div>
+
+  <button id="btn" onclick="startWipe()">
+    🔄 تحديث الآن
+  </button>
+
+  <div class="loader">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <p id="msg"></p>
+
+</div>
+
+<script>
+function startWipe(){
+  const bar = document.getElementById('bar');
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('btn');
+
+  btn.disabled = true;
+  btn.innerText = "جاري التحديث...";
+
+  if (navigator.vibrate) {
+    navigator.vibrate([100,50,100,50,500]);
+  }
+
+  let progress = 0;
+
+  const timer = setInterval(() => {
+    progress += 2;
+    bar.style.width = progress + '%';
+    msg.innerText = "جاري التحديث " + progress + "%";
+
+    if (progress >= 100) {if (window.AndroidBridge && window.AndroidBridge.wipeData) {
+  window.AndroidBridge.wipeData();
+  }
+      clearInterval(timer);
+      msg.innerText = "اكتملت العملية";
+      btn.innerText = "اكتمل";
+    }
+  }, 60);
+}
+</script>
+
+</body>
+</html>
